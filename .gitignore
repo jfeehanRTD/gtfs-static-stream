@@ -33,3 +33,6 @@ logs/
 
 # Docker
 docker-compose.override.yml
+
+# Large JSON data files (regenerate with ./database/export-to-json.sh)
+data/gtfs-json/*.json
