@@ -1,0 +1,35 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+
+# Java
+*.jar
+!gradle-wrapper.jar
+hs_err_pid*
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+
+# Output
+output/
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+/tmp/
+
+# Environment
+.env
+*.local
+
+# Docker
+docker-compose.override.yml

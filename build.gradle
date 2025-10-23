@@ -1,0 +1,120 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.rtd.gtfs'
+version = '1.0.0'
+sourceCompatibility = '24'
+targetCompatibility = '24'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    flinkVersion = '2.0.0'
+    slf4jVersion = '2.0.16'
+}
+
+dependencies {
+    // Apache Flink Core
+    implementation "org.apache.flink:flink-core:${flinkVersion}"
+    implementation "org.apache.flink:flink-streaming-java:${flinkVersion}"
+    implementation "org.apache.flink:flink-clients:${flinkVersion}"
+    implementation "org.apache.flink:flink-runtime:${flinkVersion}"
+
+    // Flink Connectors
+    implementation "org.apache.flink:flink-connector-files:${flinkVersion}"
+    implementation "org.apache.flink:flink-json:${flinkVersion}"
+
+    // Flink Table API (for advanced operations)
+    implementation "org.apache.flink:flink-table-api-java:${flinkVersion}"
+    implementation "org.apache.flink:flink-table-api-java-bridge:${flinkVersion}"
+    implementation "org.apache.flink:flink-table-runtime:${flinkVersion}"
+    implementation "org.apache.flink:flink-table-planner_2.12:${flinkVersion}"
+
+    // PostgreSQL JDBC Driver (for initial data export only)
+    implementation 'org.postgresql:postgresql:42.7.1'
+
+    // Jackson for JSON
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2'
+
+    // JSON Path
+    implementation 'com.jayway.jsonpath:json-path:2.8.0'
+
+    // Logging
+    implementation "org.slf4j:slf4j-api:${slf4jVersion}"
+    implementation 'ch.qos.logback:logback-classic:1.4.14'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+}
+
+application {
+    mainClass = 'com.rtd.gtfs.GTFSExtractor'
+}
+
+// Task to export PostgreSQL data to JSON (one-time setup)
+task exportToJSON(type: JavaExec) {
+    group = 'flink'
+    description = 'Export PostgreSQL GTFS data to JSON format (one-time)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.flink.DataExporter'
+}
+
+// Task to run Flink GTFS extraction from JSON
+task flinkExtract(type: JavaExec) {
+    group = 'flink'
+    description = 'Extract GTFS files using Flink (reads JSON, outputs GTFS)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.flink.FlinkGTFSExtractor'
+}
+
+// Legacy tasks (non-Flink)
+task loadData(type: JavaExec) {
+    group = 'legacy'
+    description = 'Load CSV data into PostgreSQL (legacy)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.CSVDataLoader'
+}
+
+task extractGTFS(type: JavaExec) {
+    group = 'legacy'
+    description = 'Extract GTFS from PostgreSQL (legacy)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.GTFSExtractor'
+}
+
+// Build JAR with dependencies
+jar {
+    manifest {
+        attributes(
+            'Main-Class': 'com.rtd.gtfs.GTFSExtractor',
+            'Implementation-Title': 'GTFS Static Stream',
+            'Implementation-Version': version
+        )
+    }
+
+    // Create fat JAR with all dependencies
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+
+    // Exclude signature files to avoid conflicts
+    exclude 'META-INF/*.SF'
+    exclude 'META-INF/*.DSA'
+    exclude 'META-INF/*.RSA'
+    exclude 'META-INF/LICENSE*'
+    exclude 'META-INF/NOTICE*'
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// Custom task to show version
+task version {
+    doLast {
+        println "GTFS Static Stream version ${version}"
+    }
+}

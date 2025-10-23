@@ -1,0 +1,41 @@
+agency_id,fare_media_id,fare_media_name,fare_media_type
+RTD,cash,Cash,0
+CDOT,cash,Cash,0
+RTD,cash,Cash,0
+CDOT,cash,Cash,0
+RTD,cash,Cash,0
+CDOT,cash,Cash,0
+RTD,cash,Cash,0
+RTD,cash,Cash,0
+RTD,cash,Cash,0
+RTD,cash,Cash,0
+RTD,my_ride_app,MyRide App,4
+RTD,my_ride_app,MyRide App,4
+RTD,my_ride_app,MyRide App,4
+RTD,my_ride_app,MyRide App,4
+CDOT,my_ride_app,MyRide App,4
+RTD,my_ride_app,MyRide App,4
+CDOT,my_ride_app,MyRide App,4
+RTD,my_ride_app,MyRide App,4
+CDOT,my_ride_app,MyRide App,4
+RTD,my_ride_app,MyRide App,4
+RTD,my_ride_card,MyRide Card,2
+RTD,my_ride_card,MyRide Card,2
+RTD,my_ride_card,MyRide Card,2
+CDOT,my_ride_card,MyRide Card,2
+CDOT,my_ride_card,MyRide Card,2
+RTD,my_ride_card,MyRide Card,2
+CDOT,my_ride_card,MyRide Card,2
+RTD,my_ride_card,MyRide Card,2
+RTD,my_ride_card,MyRide Card,2
+RTD,my_ride_card,MyRide Card,2
+RTD,paper_ticket,Paper Ticket,1
+RTD,paper_ticket,Paper Ticket,1
+CDOT,paper_ticket,Paper Ticket,1
+RTD,paper_ticket,Paper Ticket,1
+CDOT,paper_ticket,Paper Ticket,1
+RTD,paper_ticket,Paper Ticket,1
+RTD,paper_ticket,Paper Ticket,1
+RTD,paper_ticket,Paper Ticket,1
+RTD,paper_ticket,Paper Ticket,1
+CDOT,paper_ticket,Paper Ticket,1

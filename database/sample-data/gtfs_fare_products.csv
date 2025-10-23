@@ -1,0 +1,573 @@
+agency_id,fare_product_id,fare_product_name,fare_media_id,amount,currency
+RTD,airport_day_pass,Airport Day Pass,cash,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_app,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_card,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,paper_ticket,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,cash,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_app,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_card,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,paper_ticket,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,cash,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_app,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,cash,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,cash,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,cash,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_app,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,paper_ticket,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_app,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,paper_ticket,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,paper_ticket,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_card,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_card,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_card,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_app,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_card,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,paper_ticket,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,cash,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_app,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,my_ride_card,10.00,USD
+RTD,airport_day_pass,Airport Day Pass,paper_ticket,10.00,USD
+RTD,airport_transfer,Airport Upgrade,cash,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_card,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_app,7.25,USD
+RTD,airport_transfer,Airport Upgrade,cash,7.25,USD
+RTD,airport_transfer,Airport Upgrade,paper_ticket,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_card,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_app,7.25,USD
+RTD,airport_transfer,Airport Upgrade,cash,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_app,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_card,7.25,USD
+RTD,airport_transfer,Airport Upgrade,paper_ticket,7.25,USD
+RTD,airport_transfer,Airport Upgrade,paper_ticket,7.25,USD
+RTD,airport_transfer,Airport Upgrade,paper_ticket,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_card,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_app,7.25,USD
+RTD,airport_transfer,Airport Upgrade,cash,7.25,USD
+RTD,airport_transfer,Airport Upgrade,paper_ticket,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_card,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_app,7.25,USD
+RTD,airport_transfer,Airport Upgrade,cash,7.25,USD
+RTD,airport_transfer,Airport Upgrade,paper_ticket,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_card,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_app,7.25,USD
+RTD,airport_transfer,Airport Upgrade,cash,7.25,USD
+RTD,airport_transfer,Airport Upgrade,paper_ticket,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_card,7.25,USD
+RTD,airport_transfer,Airport Upgrade,my_ride_app,7.25,USD
+RTD,airport_transfer,Airport Upgrade,cash,7.25,USD
+CDOT,avon_denver,Avon to/from Denver,mobile_ticket,19,USD
+CDOT,avon_denver,Avon to/from Denver,mobile_ticket,19,USD
+CDOT,avon_denver,Avon to/from Denver,cash,19,USD
+CDOT,avon_denver,Avon to/from Denver,cash,19,USD
+CDOT,avon_denver,Avon to/from Denver,mobile_ticket,19,USD
+CDOT,avon_denver,Avon to/from Denver,cash,19,USD
+CDOT,avon_eagle,Avon to/from Eagle,mobile_ticket,4,USD
+CDOT,avon_eagle,Avon to/from Eagle,mobile_ticket,4,USD
+CDOT,avon_eagle,Avon to/from Eagle,cash,4,USD
+CDOT,avon_eagle,Avon to/from Eagle,mobile_ticket,4,USD
+CDOT,avon_eagle,Avon to/from Eagle,cash,4,USD
+CDOT,avon_eagle,Avon to/from Eagle,cash,4,USD
+CDOT,avon_frisco,Avon to/from Frisco,mobile_ticket,7,USD
+CDOT,avon_frisco,Avon to/from Frisco,cash,7,USD
+CDOT,avon_frisco,Avon to/from Frisco,cash,7,USD
+CDOT,avon_frisco,Avon to/from Frisco,mobile_ticket,7,USD
+CDOT,avon_frisco,Avon to/from Frisco,cash,7,USD
+CDOT,avon_frisco,Avon to/from Frisco,mobile_ticket,7,USD
+CDOT,avon_glenwood,Avon to/from Glenwood Springs,cash,8,USD
+CDOT,avon_glenwood,Avon to/from Glenwood Springs,cash,8,USD
+CDOT,avon_glenwood,Avon to/from Glenwood Springs,mobile_ticket,8,USD
+CDOT,avon_glenwood,Avon to/from Glenwood Springs,mobile_ticket,8,USD
+CDOT,avon_glenwood,Avon to/from Glenwood Springs,mobile_ticket,8,USD
+CDOT,avon_glenwood,Avon to/from Glenwood Springs,cash,8,USD
+CDOT,avon_grandjct,Avon to/from Grand Junction,mobile_ticket,24,USD
+CDOT,avon_grandjct,Avon to/from Grand Junction,mobile_ticket,24,USD
+CDOT,avon_grandjct,Avon to/from Grand Junction,cash,24,USD
+CDOT,avon_grandjct,Avon to/from Grand Junction,mobile_ticket,24,USD
+CDOT,avon_grandjct,Avon to/from Grand Junction,cash,24,USD
+CDOT,avon_grandjct,Avon to/from Grand Junction,cash,24,USD
+CDOT,avon_idahospgs,Avon to/from Idaho Springs,cash,13,USD
+CDOT,avon_idahospgs,Avon to/from Idaho Springs,mobile_ticket,13,USD
+CDOT,avon_idahospgs,Avon to/from Idaho Springs,mobile_ticket,13,USD
+CDOT,avon_idahospgs,Avon to/from Idaho Springs,mobile_ticket,13,USD
+CDOT,avon_idahospgs,Avon to/from Idaho Springs,cash,13,USD
+CDOT,avon_idahospgs,Avon to/from Idaho Springs,cash,13,USD
+CDOT,avon_parachute,Avon to/from Parachute,mobile_ticket,16,USD
+CDOT,avon_parachute,Avon to/from Parachute,cash,16,USD
+CDOT,avon_parachute,Avon to/from Parachute,mobile_ticket,16,USD
+CDOT,avon_parachute,Avon to/from Parachute,mobile_ticket,16,USD
+CDOT,avon_parachute,Avon to/from Parachute,cash,16,USD
+CDOT,avon_parachute,Avon to/from Parachute,cash,16,USD
+CDOT,avon_rifle,Avon to/from Rifle,mobile_ticket,13,USD
+CDOT,avon_rifle,Avon to/from Rifle,cash,13,USD
+CDOT,avon_rifle,Avon to/from Rifle,mobile_ticket,13,USD
+CDOT,avon_rifle,Avon to/from Rifle,cash,13,USD
+CDOT,avon_rifle,Avon to/from Rifle,mobile_ticket,13,USD
+CDOT,avon_rifle,Avon to/from Rifle,cash,13,USD
+CDOT,berthoud_centerraloveland,Berthoud Mobility Hub to/from Centerra Loveland Mobility Hub,mobile_ticket,1,USD
+CDOT,berthoud_centerraloveland,Berthoud Mobility Hub to/from Centerra Loveland Mobility Hub,mobile_ticket,1,USD
+CDOT,berthoud_centerraloveland,Berthoud Mobility Hub to/from Centerra Loveland Mobility Hub,cash,1,USD
+CDOT,berthoud_centerraloveland,Berthoud Mobility Hub to/from Centerra Loveland Mobility Hub,cash,1,USD
+CDOT,berthoud_centerraloveland,Berthoud Mobility Hub to/from Centerra Loveland Mobility Hub,mobile_ticket,1,USD
+CDOT,berthoud_centerraloveland,Berthoud Mobility Hub to/from Centerra Loveland Mobility Hub,cash,1,USD
+CDOT,berthoud_denver,Berthoud Mobility Hub to/from Denver,cash,7,USD
+CDOT,berthoud_denver,Berthoud Mobility Hub to/from Denver,mobile_ticket,7,USD
+CDOT,berthoud_denver,Berthoud Mobility Hub to/from Denver,mobile_ticket,7,USD
+CDOT,berthoud_denver,Berthoud Mobility Hub to/from Denver,cash,7,USD
+CDOT,berthoud_denver,Berthoud Mobility Hub to/from Denver,cash,7,USD
+CDOT,berthoud_denver,Berthoud Mobility Hub to/from Denver,mobile_ticket,7,USD
+CDOT,berthoud_firestonelongmont, Berthoud Mobility Hub to Firestone-Longmont Mobility Hub ,mobile_ticket,2,USD
+CDOT,berthoud_firestonelongmont, Berthoud Mobility Hub to Firestone-Longmont Mobility Hub ,cash,2,USD
+CDOT,berthoud_firestonelongmont, Berthoud Mobility Hub to Firestone-Longmont Mobility Hub ,mobile_ticket,2,USD
+CDOT,berthoud_firestonelongmont, Berthoud Mobility Hub to Firestone-Longmont Mobility Hub ,mobile_ticket,2,USD
+CDOT,berthoud_firestonelongmont, Berthoud Mobility Hub to Firestone-Longmont Mobility Hub ,cash,2,USD
+CDOT,berthoud_firestonelongmont, Berthoud Mobility Hub to Firestone-Longmont Mobility Hub ,cash,2,USD
+CDOT,berthoud_ftcollins,Berthoud Mobility Hub to/from Fort Collins,mobile_ticket,4,USD
+CDOT,berthoud_ftcollins,Berthoud Mobility Hub to/from Fort Collins,mobile_ticket,4,USD
+CDOT,berthoud_ftcollins,Berthoud Mobility Hub to/from Fort Collins ,cash,4,USD
+CDOT,berthoud_ftcollins,Berthoud Mobility Hub to/from Fort Collins ,cash,4,USD
+CDOT,berthoud_ftcollins,Berthoud Mobility Hub to/from Fort Collins ,cash,4,USD
+CDOT,berthoud_ftcollins,Berthoud Mobility Hub to/from Fort Collins,mobile_ticket,4,USD
+CDOT,centerraloveland_denver,Centerra Loveland Mobility Hub to Denver Union Station,cash,8,USD
+CDOT,centerraloveland_denver,Centerra Loveland Mobility Hub to Denver Union Station,cash,8,USD
+CDOT,centerraloveland_denver,Centerra Loveland Mobility Hub to Denver Union Station,mobile_ticket,8,USD
+CDOT,centerraloveland_denver,Centerra Loveland Mobility Hub to Denver Union Station,mobile_ticket,8,USD
+CDOT,centerraloveland_denver,Centerra Loveland Mobility Hub to Denver Union Station,cash,8,USD
+CDOT,centerraloveland_denver,Centerra Loveland Mobility Hub to Denver Union Station,mobile_ticket,8,USD
+CDOT,centerraloveland_firestonelongmont,Centerra Loveland Mobility Hub to Firestone-Longmont Mobility Hub,cash,3,USD
+CDOT,centerraloveland_firestonelongmont,Centerra Loveland Mobility Hub to Firestone-Longmont Mobility Hub,cash,3,USD
+CDOT,centerraloveland_firestonelongmont,Centerra Loveland Mobility Hub to Firestone-Longmont Mobility Hub,mobile_ticket,3,USD
+CDOT,centerraloveland_firestonelongmont,Centerra Loveland Mobility Hub to Firestone-Longmont Mobility Hub,mobile_ticket,3,USD
+CDOT,centerraloveland_firestonelongmont,Centerra Loveland Mobility Hub to Firestone-Longmont Mobility Hub,mobile_ticket,3,USD
+CDOT,centerraloveland_firestonelongmont,Centerra Loveland Mobility Hub to Firestone-Longmont Mobility Hub,cash,3,USD
+CDOT,centerraloveland_ftcollins,Centerra Loveland Mobility Hub to/from Fort Collins,mobile_ticket,6,USD
+CDOT,centerraloveland_ftcollins,Centerra Loveland Mobility Hub to/from Fort Collins,cash,6,USD
+CDOT,centerraloveland_ftcollins,Centerra Loveland Mobility Hub to/from Fort Collins,mobile_ticket,6,USD
+CDOT,centerraloveland_ftcollins,Centerra Loveland Mobility Hub to/from Fort Collins,cash,6,USD
+CDOT,centerraloveland_ftcollins,Centerra Loveland Mobility Hub to/from Fort Collins,cash,6,USD
+CDOT,centerraloveland_ftcollins,Centerra Loveland Mobility Hub to/from Fort Collins,mobile_ticket,6,USD
+CDOT,csprings_denver,Colorado Springs to/from Denver,mobile_ticket,12,USD
+CDOT,csprings_denver,Colorado Springs to/from Denver,mobile_ticket,12,USD
+CDOT,csprings_denver,Colorado Springs to/from Denver,cash,12,USD
+CDOT,csprings_denver,Colorado Springs to/from Denver,cash,12,USD
+CDOT,csprings_denver,Colorado Springs to/from Denver,mobile_ticket,12,USD
+CDOT,csprings_denver,Colorado Springs to/from Denver,cash,12,USD
+CDOT,csprings_monument,Colorado Springs to/from Monument Park and Ride,cash,5,USD
+CDOT,csprings_monument,Colorado Springs to/from Monument Park and Ride,cash,5,USD
+CDOT,csprings_monument,Colorado Springs to/from Monument Park and Ride,mobile_ticket,5,USD
+CDOT,csprings_monument,Colorado Springs to/from Monument Park and Ride,mobile_ticket,5,USD
+CDOT,csprings_monument,Colorado Springs to/from Monument Park and Ride,cash,5,USD
+CDOT,csprings_monument,Colorado Springs to/from Monument Park and Ride,mobile_ticket,5,USD
+CDOT,csprings_woodmen,Colorado Springs to/from Woodmen Road Park and Ride,cash,12,USD
+CDOT,csprings_woodmen,Colorado Springs to/from Woodmen Road Park and Ride,mobile_ticket,12,USD
+CDOT,csprings_woodmen,Colorado Springs to/from Woodmen Road Park and Ride,mobile_ticket,12,USD
+CDOT,csprings_woodmen,Colorado Springs to/from Woodmen Road Park and Ride,mobile_ticket,12,USD
+CDOT,csprings_woodmen,Colorado Springs to/from Woodmen Road Park and Ride,cash,12,USD
+CDOT,csprings_woodmen,Colorado Springs to/from Woodmen Road Park and Ride,cash,12,USD
+RTD,day_pass,Day Pass,my_ride_card,5.50,USD
+RTD,day_pass,Day Pass,my_ride_app,5.50,USD
+RTD,day_pass,Day Pass,my_ride_card,5.50,USD
+RTD,day_pass,Day Pass,cash,5.50,USD
+RTD,day_pass,Day Pass,paper_ticket,5.50,USD
+RTD,day_pass,Day Pass,paper_ticket,5.50,USD
+RTD,day_pass,Day Pass,paper_ticket,5.50,USD
+RTD,day_pass,Day Pass,cash,5.50,USD
+RTD,day_pass,Day Pass,paper_ticket,5.50,USD
+RTD,day_pass,Day Pass,my_ride_app,5.50,USD
+RTD,day_pass,Day Pass,my_ride_card,5.50,USD
+RTD,day_pass,Day Pass,paper_ticket,5.50,USD
+RTD,day_pass,Day Pass,my_ride_card,5.50,USD
+RTD,day_pass,Day Pass,my_ride_app,5.50,USD
+RTD,day_pass,Day Pass,cash,5.50,USD
+RTD,day_pass,Day Pass,paper_ticket,5.50,USD
+RTD,day_pass,Day Pass,my_ride_card,5.50,USD
+RTD,day_pass,Day Pass,my_ride_app,5.50,USD
+RTD,day_pass,Day Pass,cash,5.50,USD
+RTD,day_pass,Day Pass,my_ride_app,5.50,USD
+RTD,day_pass,Day Pass,cash,5.50,USD
+RTD,day_pass,Day Pass,my_ride_card,5.50,USD
+RTD,day_pass,Day Pass,paper_ticket,5.50,USD
+RTD,day_pass,Day Pass,my_ride_app,5.50,USD
+RTD,day_pass,Day Pass,cash,5.50,USD
+RTD,day_pass,Day Pass,cash,5.50,USD
+RTD,day_pass,Day Pass,my_ride_app,5.50,USD
+RTD,day_pass,Day Pass,my_ride_card,5.50,USD
+CDOT,denver_eagle,Denver to/from Eagle,cash,22,USD
+CDOT,denver_eagle,Denver to/from Eagle,mobile_ticket,22,USD
+CDOT,denver_eagle,Denver to/from Eagle,cash,22,USD
+CDOT,denver_eagle,Denver to/from Eagle,mobile_ticket,22,USD
+CDOT,denver_eagle,Denver to/from Eagle,cash,22,USD
+CDOT,denver_eagle,Denver to/from Eagle,mobile_ticket,22,USD
+CDOT,denver_estes,Bustang: Denver to/from Estes,mobile_ticket,7.5,USD
+CDOT,denver_estes,Bustang: Denver to/from Estes,cash,7.5,USD
+CDOT,denver_estes,Bustang: Denver to/from Estes,mobile_ticket,7.5,USD
+CDOT,denver_estes,Bustang: Denver to/from Estes,cash,7.5,USD
+CDOT,denver_estes,Bustang: Denver to/from Estes,mobile_ticket,7.5,USD
+CDOT,denver_estes,Bustang: Denver to/from Estes,cash,7.5,USD
+CDOT,denver_firestonelongmont,Denver Union Station to/from Firestone-Longmont Mobility Hub,mobile_ticket,5,USD
+CDOT,denver_firestonelongmont,Denver Union Station to/from Firestone-Longmont Mobility Hub,cash,5,USD
+CDOT,denver_firestonelongmont,Denver Union Station to/from Firestone-Longmont Mobility Hub,mobile_ticket,5,USD
+CDOT,denver_firestonelongmont,Denver Union Station to/from Firestone-Longmont Mobility Hub,mobile_ticket,5,USD
+CDOT,denver_firestonelongmont,Denver Union Station to/from Firestone-Longmont Mobility Hub,cash,5,USD
+CDOT,denver_firestonelongmont,Denver Union Station to/from Firestone-Longmont Mobility Hub,cash,5,USD
+CDOT,denver_frisco,Denver to/from Frisco,cash,12,USD
+CDOT,denver_frisco,Denver to/from Frisco,cash,12,USD
+CDOT,denver_frisco,Denver to/from Frisco,mobile_ticket,12,USD
+CDOT,denver_frisco,Denver to/from Frisco,cash,12,USD
+CDOT,denver_frisco,Denver to/from Frisco,mobile_ticket,12,USD
+CDOT,denver_frisco,Denver to/from Frisco,mobile_ticket,12,USD
+CDOT,denver_ftcollins,Denver to/from Fort Collins,mobile_ticket,10,USD
+CDOT,denver_ftcollins,Denver to/from Fort Collins,cash,10,USD
+CDOT,denver_ftcollins,Denver to/from Fort Collins,mobile_ticket,10,USD
+CDOT,denver_ftcollins,Denver to/from Fort Collins,cash,10,USD
+CDOT,denver_ftcollins,Denver to/from Fort Collins,mobile_ticket,10,USD
+CDOT,denver_ftcollins,Denver to/from Fort Collins,cash,10,USD
+CDOT,denver_glenwood,Denver to/from Glenwood Springs,mobile_ticket,28,USD
+CDOT,denver_glenwood,Denver to/from Glenwood Springs,cash,28,USD
+CDOT,denver_glenwood,Denver to/from Glenwood Springs,mobile_ticket,28,USD
+CDOT,denver_glenwood,Denver to/from Glenwood Springs,cash,28,USD
+CDOT,denver_glenwood,Denver to/from Glenwood Springs,mobile_ticket,28,USD
+CDOT,denver_glenwood,Denver to/from Glenwood Springs,cash,28,USD
+CDOT,denver_grandjct,Denver to/from Grand Junction,mobile_ticket,43,USD
+CDOT,denver_grandjct,Denver to/from Grand Junction,cash,43,USD
+CDOT,denver_grandjct,Denver to/from Grand Junction,mobile_ticket,43,USD
+CDOT,denver_grandjct,Denver to/from Grand Junction,cash,43,USD
+CDOT,denver_grandjct,Denver to/from Grand Junction,mobile_ticket,43,USD
+CDOT,denver_grandjct,Denver to/from Grand Junction,cash,43,USD
+CDOT,denver_idahospgs,Denver to/from Idaho Springs,mobile_ticket,5,USD
+CDOT,denver_idahospgs,Denver to/from Idaho Springs,mobile_ticket,5,USD
+CDOT,denver_idahospgs,Denver to/from Idaho Springs,mobile_ticket,5,USD
+CDOT,denver_idahospgs,Denver to/from Idaho Springs,cash,5,USD
+CDOT,denver_idahospgs,Denver to/from Idaho Springs,cash,5,USD
+CDOT,denver_idahospgs,Denver to/from Idaho Springs,cash,5,USD
+CDOT,denver_monument,Denver to/from Monument,cash,9,USD
+CDOT,denver_monument,Denver to/from Monument,mobile_ticket,9,USD
+CDOT,denver_monument,Denver to/from Monument,mobile_ticket,9,USD
+CDOT,denver_monument,Denver to/from Monument,cash,9,USD
+CDOT,denver_monument,Denver to/from Monument,cash,9,USD
+CDOT,denver_monument,Denver to/from Monument,mobile_ticket,9,USD
+CDOT,denver_parachute,Denver to/from Parachute,mobile_ticket,35,USD
+CDOT,denver_parachute,Denver to/from Parachute,cash,35,USD
+CDOT,denver_parachute,Denver to/from Parachute,cash,35,USD
+CDOT,denver_parachute,Denver to/from Parachute,mobile_ticket,35,USD
+CDOT,denver_parachute,Denver to/from Parachute,mobile_ticket,35,USD
+CDOT,denver_parachute,Denver to/from Parachute,cash,35,USD
+CDOT,denver_rifle,Denver to/from Rifle,mobile_ticket,32,USD
+CDOT,denver_rifle,Denver to/from Rifle,mobile_ticket,32,USD
+CDOT,denver_rifle,Denver to/from Rifle,cash,32,USD
+CDOT,denver_rifle,Denver to/from Rifle,cash,32,USD
+CDOT,denver_rifle,Denver to/from Rifle,mobile_ticket,32,USD
+CDOT,denver_rifle,Denver to/from Rifle,cash,32,USD
+CDOT,denver_skiarea,Snowstang Roundtrip: Denver to/from Ski Area,mobile_ticket,25,USD
+CDOT,denver_skiarea,Snowstang Roundtrip: Denver to/from Ski Area,cash,25,USD
+CDOT,denver_skiarea,Snowstang Roundtrip: Denver to/from Ski Area,cash,25,USD
+CDOT,denver_skiarea,Snowstang Roundtrip: Denver to/from Ski Area,cash,25,USD
+CDOT,denver_skiarea,Snowstang Roundtrip: Denver to/from Ski Area,mobile_ticket,25,USD
+CDOT,denver_skiarea,Snowstang Roundtrip: Denver to/from Ski Area,mobile_ticket,25,USD
+CDOT,denver_vail,Denver to/from Vail,cash,17,USD
+CDOT,denver_vail,Denver to/from Vail,cash,17,USD
+CDOT,denver_vail,Denver to/from Vail,mobile_ticket,17,USD
+CDOT,denver_vail,Denver to/from Vail,mobile_ticket,17,USD
+CDOT,denver_vail,Denver to/from Vail,cash,17,USD
+CDOT,denver_vail,Denver to/from Vail,mobile_ticket,17,USD
+CDOT,denver_woodmen,Denver to/from Woodmen Road Park and Ride,cash,12,USD
+CDOT,denver_woodmen,Denver to/from Woodmen Road Park and Ride,cash,12,USD
+CDOT,denver_woodmen,Denver to/from Woodmen Road Park and Ride,mobile_ticket,12,USD
+CDOT,denver_woodmen,Denver to/from Woodmen Road Park and Ride,mobile_ticket,12,USD
+CDOT,denver_woodmen,Denver to/from Woodmen Road Park and Ride,cash,12,USD
+CDOT,denver_woodmen,Denver to/from Woodmen Road Park and Ride,mobile_ticket,12,USD
+CDOT,eagle_frisco,Eagle to/from Frisco,mobile_ticket,10,USD
+CDOT,eagle_frisco,Eagle to/from Frisco,cash,10,USD
+CDOT,eagle_frisco,Eagle to/from Frisco,mobile_ticket,10,USD
+CDOT,eagle_frisco,Eagle to/from Frisco,cash,10,USD
+CDOT,eagle_frisco,Eagle to/from Frisco,cash,10,USD
+CDOT,eagle_frisco,Eagle to/from Frisco,mobile_ticket,10,USD
+CDOT,eagle_glenwood,Eagle to/from Glenwood Springs,mobile_ticket,5,USD
+CDOT,eagle_glenwood,Eagle to/from Glenwood Springs,cash,5,USD
+CDOT,eagle_glenwood,Eagle to/from Glenwood Springs,mobile_ticket,5,USD
+CDOT,eagle_glenwood,Eagle to/from Glenwood Springs,cash,5,USD
+CDOT,eagle_glenwood,Eagle to/from Glenwood Springs,mobile_ticket,5,USD
+CDOT,eagle_glenwood,Eagle to/from Glenwood Springs,cash,5,USD
+CDOT,eagle_grandjct,Eagle to/from Grand Junction,cash,20,USD
+CDOT,eagle_grandjct,Eagle to/from Grand Junction,cash,20,USD
+CDOT,eagle_grandjct,Eagle to/from Grand Junction,mobile_ticket,20,USD
+CDOT,eagle_grandjct,Eagle to/from Grand Junction,cash,20,USD
+CDOT,eagle_grandjct,Eagle to/from Grand Junction,mobile_ticket,20,USD
+CDOT,eagle_grandjct,Eagle to/from Grand Junction,mobile_ticket,20,USD
+CDOT,eagle_idahospgs,Eagle to/from Idaho Springs,mobile_ticket,16,USD
+CDOT,eagle_idahospgs,Eagle to/from Idaho Springs,cash,16,USD
+CDOT,eagle_idahospgs,Eagle to/from Idaho Springs,mobile_ticket,16,USD
+CDOT,eagle_idahospgs,Eagle to/from Idaho Springs,cash,16,USD
+CDOT,eagle_idahospgs,Eagle to/from Idaho Springs,mobile_ticket,16,USD
+CDOT,eagle_idahospgs,Eagle to/from Idaho Springs,cash,16,USD
+CDOT,eagle_parachute,Eagle to/from Parachute,mobile_ticket,13,USD
+CDOT,eagle_parachute,Eagle to/from Parachute,cash,13,USD
+CDOT,eagle_parachute,Eagle to/from Parachute,cash,13,USD
+CDOT,eagle_parachute,Eagle to/from Parachute,mobile_ticket,13,USD
+CDOT,eagle_parachute,Eagle to/from Parachute,cash,13,USD
+CDOT,eagle_parachute,Eagle to/from Parachute,mobile_ticket,13,USD
+CDOT,eagle_rifle,Eagle to/from Rifle,mobile_ticket,10,USD
+CDOT,eagle_rifle,Eagle to/from Rifle,cash,10,USD
+CDOT,eagle_rifle,Eagle to/from Rifle,mobile_ticket,10,USD
+CDOT,eagle_rifle,Eagle to/from Rifle,cash,10,USD
+CDOT,eagle_rifle,Eagle to/from Rifle,mobile_ticket,10,USD
+CDOT,eagle_rifle,Eagle to/from Rifle,cash,10,USD
+CDOT,firestonelongmont_ftcollins,Firestone-Longmont Mobility Hub to/from Ft Collins,mobile_ticket,6,USD
+CDOT,firestonelongmont_ftcollins,Firestone-Longmont Mobility Hub to/from Ft Collins,cash,6,USD
+CDOT,firestonelongmont_ftcollins,Firestone-Longmont Mobility Hub to/from Ft Collins,mobile_ticket,6,USD
+CDOT,firestonelongmont_ftcollins,Firestone-Longmont Mobility Hub to/from Ft Collins,mobile_ticket,6,USD
+CDOT,firestonelongmont_ftcollins,Firestone-Longmont Mobility Hub to/from Ft Collins,cash,6,USD
+CDOT,firestonelongmont_ftcollins,Firestone-Longmont Mobility Hub to/from Ft Collins,cash,6,USD
+RTD,free_mall_ride,Free Mall Ride,,0.00,USD
+RTD,free_mall_ride,Free Mall Ride,,0.00,USD
+RTD,free_mall_ride,Free Mall Ride,,0.00,USD
+RTD,free_mall_ride,Free Mall Ride,,0.00,USD
+RTD,free_mall_ride,Free Mall Ride,,0.00,USD
+RTD,free_mall_ride,Free Mall Ride,,0.00,USD
+RTD,free_mall_ride,Free Mall Ride,,0.00,USD
+RTD,free_metro_ride,Free Metro Ride,,0.00,USD
+RTD,free_metro_ride,Free Metro Ride,,0.00,USD
+RTD,free_metro_ride,Free Metro Ride,,0.00,USD
+RTD,free_metro_ride,Free Metro Ride,,0.00,USD
+RTD,free_metro_ride,Free Metro Ride,,0.00,USD
+RTD,free_metro_ride,Free Metro Ride,,0.00,USD
+RTD,free_metro_ride,Free Metro Ride,,0.00,USD
+CDOT,free_transfer,Free Transfer,,0,USD
+CDOT,free_transfer,Free Transfer,,0,USD
+RTD,free_transfer,Free Transfer,,0.00,USD
+RTD,free_transfer,Free Transfer,,0.00,USD
+RTD,free_transfer,Free Transfer,,0.00,USD
+RTD,free_transfer,Free Transfer,,0.00,USD
+CDOT,free_transfer,Free Transfer,,0,USD
+RTD,free_transfer,Free Transfer,,0.00,USD
+RTD,free_transfer,Free Transfer,,0.00,USD
+RTD,free_transfer,Free Transfer,,0.00,USD
+CDOT,frisco_glenwood,Frisco to/from Glenwood Springs,cash,17,USD
+CDOT,frisco_glenwood,Frisco to/from Glenwood Springs,mobile_ticket,17,USD
+CDOT,frisco_glenwood,Frisco to/from Glenwood Springs,mobile_ticket,17,USD
+CDOT,frisco_glenwood,Frisco to/from Glenwood Springs,cash,17,USD
+CDOT,frisco_glenwood,Frisco to/from Glenwood Springs,cash,17,USD
+CDOT,frisco_glenwood,Frisco to/from Glenwood Springs,mobile_ticket,17,USD
+CDOT,frisco_grandjct,Frisco to/from Grand Junction,mobile_ticket,30,USD
+CDOT,frisco_grandjct,Frisco to/from Grand Junction,cash,30,USD
+CDOT,frisco_grandjct,Frisco to/from Grand Junction,mobile_ticket,30,USD
+CDOT,frisco_grandjct,Frisco to/from Grand Junction,mobile_ticket,30,USD
+CDOT,frisco_grandjct,Frisco to/from Grand Junction,cash,30,USD
+CDOT,frisco_grandjct,Frisco to/from Grand Junction,cash,30,USD
+CDOT,frisco_idahospgs,Idaho Springs to/from Frisco,mobile_ticket,7,USD
+CDOT,frisco_idahospgs,Idaho Springs to/from Frisco,cash,7,USD
+CDOT,frisco_idahospgs,Idaho Springs to/from Frisco,cash,7,USD
+CDOT,frisco_idahospgs,Idaho Springs to/from Frisco,mobile_ticket,7,USD
+CDOT,frisco_idahospgs,Idaho Springs to/from Frisco,cash,7,USD
+CDOT,frisco_idahospgs,Idaho Springs to/from Frisco,mobile_ticket,7,USD
+CDOT,frisco_parachute,Frisco to/from Parachute,cash,23,USD
+CDOT,frisco_parachute,Frisco to/from Parachute,mobile_ticket,23,USD
+CDOT,frisco_parachute,Frisco to/from Parachute,cash,23,USD
+CDOT,frisco_parachute,Frisco to/from Parachute,mobile_ticket,23,USD
+CDOT,frisco_parachute,Frisco to/from Parachute,cash,23,USD
+CDOT,frisco_parachute,Frisco to/from Parachute,mobile_ticket,23,USD
+CDOT,frisco_rifle,Frisco to/from Rifle,mobile_ticket,20,USD
+CDOT,frisco_rifle,Frisco to/from Rifle,cash,20,USD
+CDOT,frisco_rifle,Frisco to/from Rifle,mobile_ticket,20,USD
+CDOT,frisco_rifle,Frisco to/from Rifle,cash,20,USD
+CDOT,frisco_rifle,Frisco to/from Rifle,cash,20,USD
+CDOT,frisco_rifle,Frisco to/from Rifle,mobile_ticket,20,USD
+CDOT,frisco_vail,Frisco to/from Vail,mobile_ticket,5,USD
+CDOT,frisco_vail,Frisco to/from Vail,mobile_ticket,5,USD
+CDOT,frisco_vail,Frisco to/from Vail,cash,5,USD
+CDOT,frisco_vail,Frisco to/from Vail,cash,5,USD
+CDOT,frisco_vail,Frisco to/from Vail,cash,5,USD
+CDOT,frisco_vail,Frisco to/from Vail,mobile_ticket,5,USD
+CDOT,glenwood_grandjct,Glenwood Springs to/from Grand Junction,cash,15,USD
+CDOT,glenwood_grandjct,Glenwood Springs to/from Grand Junction,mobile_ticket,15,USD
+CDOT,glenwood_grandjct,Glenwood Springs to/from Grand Junction,mobile_ticket,15,USD
+CDOT,glenwood_grandjct,Glenwood Springs to/from Grand Junction,mobile_ticket,15,USD
+CDOT,glenwood_grandjct,Glenwood Springs to/from Grand Junction,cash,15,USD
+CDOT,glenwood_grandjct,Glenwood Springs to/from Grand Junction,cash,15,USD
+CDOT,glenwood_idahospgs,Glenwood Springs to/from Idaho Springs,mobile_ticket,22,USD
+CDOT,glenwood_idahospgs,Glenwood Springs to/from Idaho Springs,cash,22,USD
+CDOT,glenwood_idahospgs,Glenwood Springs to/from Idaho Springs,mobile_ticket,22,USD
+CDOT,glenwood_idahospgs,Glenwood Springs to/from Idaho Springs,mobile_ticket,22,USD
+CDOT,glenwood_idahospgs,Glenwood Springs to/from Idaho Springs,cash,22,USD
+CDOT,glenwood_idahospgs,Glenwood Springs to/from Idaho Springs,cash,22,USD
+CDOT,glenwood_parachute,Glenwood Springs to/from Parachute,mobile_ticket,7,USD
+CDOT,glenwood_parachute,Glenwood Springs to/from Parachute,mobile_ticket,7,USD
+CDOT,glenwood_parachute,Glenwood Springs to/from Parachute,cash,7,USD
+CDOT,glenwood_parachute,Glenwood Springs to/from Parachute,mobile_ticket,7,USD
+CDOT,glenwood_parachute,Glenwood Springs to/from Parachute,cash,7,USD
+CDOT,glenwood_parachute,Glenwood Springs to/from Parachute,cash,7,USD
+CDOT,glenwood_rifle,Glenwood Springs to/from Rifle,cash,5,USD
+CDOT,glenwood_rifle,Glenwood Springs to/from Rifle,mobile_ticket,5,USD
+CDOT,glenwood_rifle,Glenwood Springs to/from Rifle,cash,5,USD
+CDOT,glenwood_rifle,Glenwood Springs to/from Rifle,mobile_ticket,5,USD
+CDOT,glenwood_rifle,Glenwood Springs to/from Rifle,cash,5,USD
+CDOT,glenwood_rifle,Glenwood Springs to/from Rifle,mobile_ticket,5,USD
+CDOT,glenwood_vail,Glenwood Springs to/from Vail,cash,12,USD
+CDOT,glenwood_vail,Glenwood Springs to/from Vail,mobile_ticket,12,USD
+CDOT,glenwood_vail,Glenwood Springs to/from Vail,mobile_ticket,12,USD
+CDOT,glenwood_vail,Glenwood Springs to/from Vail,cash,12,USD
+CDOT,glenwood_vail,Glenwood Springs to/from Vail,cash,12,USD
+CDOT,glenwood_vail,Glenwood Springs to/from Vail,mobile_ticket,12,USD
+CDOT,grandjct_idahospgs,Grand Junction to/from Idaho Springs,cash,37,USD
+CDOT,grandjct_idahospgs,Grand Junction to/from Idaho Springs,mobile_ticket,37,USD
+CDOT,grandjct_idahospgs,Grand Junction to/from Idaho Springs,cash,37,USD
+CDOT,grandjct_idahospgs,Grand Junction to/from Idaho Springs,mobile_ticket,37,USD
+CDOT,grandjct_idahospgs,Grand Junction to/from Idaho Springs,cash,37,USD
+CDOT,grandjct_idahospgs,Grand Junction to/from Idaho Springs,mobile_ticket,37,USD
+CDOT,grandjct_parachute,Grand Junction to/from Parachute,mobile_ticket,8,USD
+CDOT,grandjct_parachute,Grand Junction to/from Parachute,cash,8,USD
+CDOT,grandjct_parachute,Grand Junction to/from Parachute,mobile_ticket,8,USD
+CDOT,grandjct_parachute,Grand Junction to/from Parachute,cash,8,USD
+CDOT,grandjct_parachute,Grand Junction to/from Parachute,mobile_ticket,8,USD
+CDOT,grandjct_parachute,Grand Junction to/from Parachute,cash,8,USD
+CDOT,grandjct_rifle,Grand Junction to/from Rifle,mobile_ticket,11,USD
+CDOT,grandjct_rifle,Grand Junction to/from Rifle,mobile_ticket,11,USD
+CDOT,grandjct_rifle,Grand Junction to/from Rifle,cash,11,USD
+CDOT,grandjct_rifle,Grand Junction to/from Rifle,cash,11,USD
+CDOT,grandjct_rifle,Grand Junction to/from Rifle,mobile_ticket,11,USD
+CDOT,grandjct_rifle,Grand Junction to/from Rifle,cash,11,USD
+CDOT,grandjct_vail,Grand Junction to/from Vail,mobile_ticket,26,USD
+CDOT,grandjct_vail,Grand Junction to/from Vail,mobile_ticket,26,USD
+CDOT,grandjct_vail,Grand Junction to/from Vail,mobile_ticket,26,USD
+CDOT,grandjct_vail,Grand Junction to/from Vail,cash,26,USD
+CDOT,grandjct_vail,Grand Junction to/from Vail,cash,26,USD
+CDOT,grandjct_vail,Grand Junction to/from Vail,cash,26,USD
+CDOT,idahospgs_parachute,Idaho Springs to/from Parachute,cash,29,USD
+CDOT,idahospgs_parachute,Idaho Springs to/from Parachute,mobile_ticket,29,USD
+CDOT,idahospgs_parachute,Idaho Springs to/from Parachute,cash,29,USD
+CDOT,idahospgs_parachute,Idaho Springs to/from Parachute,mobile_ticket,29,USD
+CDOT,idahospgs_parachute,Idaho Springs to/from Parachute,cash,29,USD
+CDOT,idahospgs_parachute,Idaho Springs to/from Parachute,mobile_ticket,29,USD
+CDOT,idahospgs_rifle,Idaho Springs to/from Rifle,cash,26,USD
+CDOT,idahospgs_rifle,Idaho Springs to/from Rifle,mobile_ticket,26,USD
+CDOT,idahospgs_rifle,Idaho Springs to/from Rifle,cash,26,USD
+CDOT,idahospgs_rifle,Idaho Springs to/from Rifle,mobile_ticket,26,USD
+CDOT,idahospgs_rifle,Idaho Springs to/from Rifle,cash,26,USD
+CDOT,idahospgs_rifle,Idaho Springs to/from Rifle,mobile_ticket,26,USD
+CDOT,idahospgs_vail,Idaho Springs to/from Vail,cash,11,USD
+CDOT,idahospgs_vail,Idaho Springs to/from Vail,cash,11,USD
+CDOT,idahospgs_vail,Idaho Springs to/from Vail,mobile_ticket,11,USD
+CDOT,idahospgs_vail,Idaho Springs to/from Vail,cash,11,USD
+CDOT,idahospgs_vail,Idaho Springs to/from Vail,mobile_ticket,11,USD
+CDOT,idahospgs_vail,Idaho Springs to/from Vail,mobile_ticket,11,USD
+RTD,monthly_pass,Monthly Pass,cash,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_card,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_app,88.00,USD
+RTD,monthly_pass,Monthly Pass,cash,88.00,USD
+RTD,monthly_pass,Monthly Pass,cash,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_app,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_card,88.00,USD
+RTD,monthly_pass,Monthly Pass,paper_ticket,88.00,USD
+RTD,monthly_pass,Monthly Pass,cash,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_app,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_card,88.00,USD
+RTD,monthly_pass,Monthly Pass,paper_ticket,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_app,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_card,88.00,USD
+RTD,monthly_pass,Monthly Pass,paper_ticket,88.00,USD
+RTD,monthly_pass,Monthly Pass,paper_ticket,88.00,USD
+RTD,monthly_pass,Monthly Pass,paper_ticket,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_card,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_card,88.00,USD
+RTD,monthly_pass,Monthly Pass,cash,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_app,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_app,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_card,88.00,USD
+RTD,monthly_pass,Monthly Pass,my_ride_app,88.00,USD
+RTD,monthly_pass,Monthly Pass,paper_ticket,88.00,USD
+RTD,monthly_pass,Monthly Pass,cash,88.00,USD
+RTD,monthly_pass,Monthly Pass,cash,88.00,USD
+RTD,monthly_pass,Monthly Pass,paper_ticket,88.00,USD
+CDOT,monument_woodman,Monument Park and Ride to/from Woodmen Park and Ride,mobile_ticket,5,USD
+CDOT,monument_woodman,Monument Park and Ride to/from Woodmen Park and Ride,cash,5,USD
+CDOT,monument_woodman,Monument Park and Ride to/from Woodmen Park and Ride,mobile_ticket,5,USD
+CDOT,monument_woodman,Monument Park and Ride to/from Woodmen Park and Ride,cash,5,USD
+CDOT,monument_woodman,Monument Park and Ride to/from Woodmen Park and Ride,mobile_ticket,5,USD
+CDOT,monument_woodman,Monument Park and Ride to/from Woodmen Park and Ride,cash,5,USD
+CDOT,parachute_rifle,Parachute to/from Rifle,cash,5,USD
+CDOT,parachute_rifle,Parachute to/from Rifle,cash,5,USD
+CDOT,parachute_rifle,Parachute to/from Rifle,mobile_ticket,5,USD
+CDOT,parachute_rifle,Parachute to/from Rifle,mobile_ticket,5,USD
+CDOT,parachute_rifle,Parachute to/from Rifle,cash,5,USD
+CDOT,parachute_rifle,Parachute to/from Rifle,mobile_ticket,5,USD
+CDOT,parachute_vail,Parachute to/from Vail,cash,18,USD
+CDOT,parachute_vail,Parachute to/from Vail,cash,18,USD
+CDOT,parachute_vail,Parachute to/from Vail,mobile_ticket,18,USD
+CDOT,parachute_vail,Parachute to/from Vail,mobile_ticket,18,USD
+CDOT,parachute_vail,Parachute to/from Vail,mobile_ticket,18,USD
+CDOT,parachute_vail,Parachute to/from Vail,cash,18,USD
+CDOT,pegasus_avonvail_denver,Pegasus: Avon/Vail to/from Denver,mobile_ticket,20,USD
+CDOT,pegasus_avonvail_denver,Pegasus: Avon/Vail to/from Denver,cash,20,USD
+CDOT,pegasus_avonvail_denver,Pegasus: Avon/Vail to/from Denver,mobile_ticket,20,USD
+CDOT,pegasus_avonvail_denver,Pegasus: Avon/Vail to/from Denver,mobile_ticket,20,USD
+CDOT,pegasus_avonvail_denver,Pegasus: Avon/Vail to/from Denver,cash,20,USD
+CDOT,pegasus_avonvail_denver,Pegasus: Avon/Vail to/from Denver,cash,20,USD
+CDOT,pegasus_avonvail_frisco,Pegasus: Avon/Vail to/from Frisco,cash,6,USD
+CDOT,pegasus_avonvail_frisco,Pegasus: Avon/Vail to/from Frisco,cash,6,USD
+CDOT,pegasus_avonvail_frisco,Pegasus: Avon/Vail to/from Frisco,mobile_ticket,6,USD
+CDOT,pegasus_avonvail_frisco,Pegasus: Avon/Vail to/from Frisco,mobile_ticket,6,USD
+CDOT,pegasus_avonvail_frisco,Pegasus: Avon/Vail to/from Frisco,mobile_ticket,6,USD
+CDOT,pegasus_avonvail_frisco,Pegasus: Avon/Vail to/from Frisco,cash,6,USD
+CDOT,pegasus_avonvail_idahospgs,Pegasus: Avon/Vail to/from Idaho Springs,mobile_ticket,13,USD
+CDOT,pegasus_avonvail_idahospgs,Pegasus: Avon/Vail to/from Idaho Springs,cash,13,USD
+CDOT,pegasus_avonvail_idahospgs,Pegasus: Avon/Vail to/from Idaho Springs,cash,13,USD
+CDOT,pegasus_avonvail_idahospgs,Pegasus: Avon/Vail to/from Idaho Springs,mobile_ticket,13,USD
+CDOT,pegasus_avonvail_idahospgs,Pegasus: Avon/Vail to/from Idaho Springs,cash,13,USD
+CDOT,pegasus_avonvail_idahospgs,Pegasus: Avon/Vail to/from Idaho Springs,mobile_ticket,13,USD
+CDOT,pegasus_denver_frisco,Pegasus: Denver to/from Frisco,cash,13,USD
+CDOT,pegasus_denver_frisco,Pegasus: Denver to/from Frisco,mobile_ticket,13,USD
+CDOT,pegasus_denver_frisco,Pegasus: Denver to/from Frisco,cash,13,USD
+CDOT,pegasus_denver_frisco,Pegasus: Denver to/from Frisco,mobile_ticket,13,USD
+CDOT,pegasus_denver_frisco,Pegasus: Denver to/from Frisco,cash,13,USD
+CDOT,pegasus_denver_frisco,Pegasus: Denver to/from Frisco,mobile_ticket,13,USD
+CDOT,pegasus_denver_idahospgs,Pegasus: Denver to/from Idaho Springs,mobile_ticket,6,USD
+CDOT,pegasus_denver_idahospgs,Pegasus: Denver to/from Idaho Springs,mobile_ticket,6,USD
+CDOT,pegasus_denver_idahospgs,Pegasus: Denver to/from Idaho Springs,cash,6,USD
+CDOT,pegasus_denver_idahospgs,Pegasus: Denver to/from Idaho Springs,cash,6,USD
+CDOT,pegasus_denver_idahospgs,Pegasus: Denver to/from Idaho Springs,cash,6,USD
+CDOT,pegasus_denver_idahospgs,Pegasus: Denver to/from Idaho Springs,mobile_ticket,6,USD
+CDOT,pegasus_frisco_idahospgs,Pegasus: Frisco to/from Idaho Springs,mobile_ticket,8,USD
+CDOT,pegasus_frisco_idahospgs,Pegasus: Frisco to/from Idaho Springs,cash,8,USD
+CDOT,pegasus_frisco_idahospgs,Pegasus: Frisco to/from Idaho Springs,mobile_ticket,8,USD
+CDOT,pegasus_frisco_idahospgs,Pegasus: Frisco to/from Idaho Springs,mobile_ticket,8,USD
+CDOT,pegasus_frisco_idahospgs,Pegasus: Frisco to/from Idaho Springs,cash,8,USD
+CDOT,pegasus_frisco_idahospgs,Pegasus: Frisco to/from Idaho Springs,cash,8,USD
+CDOT,rams_denver_ftcollins,Rams: Denver to/from Ft. Collins,cash,9,USD
+CDOT,rams_denver_ftcollins,Rams: Denver to/from Ft. Collins,mobile_ticket,9,USD
+CDOT,rams_denver_ftcollins,Rams: Denver to/from Ft. Collins,mobile_ticket,9,USD
+CDOT,rams_denver_ftcollins,Rams: Denver to/from Ft. Collins,cash,9,USD
+CDOT,rams_denver_ftcollins,Rams: Denver to/from Ft. Collins,cash,9,USD
+CDOT,rams_denver_ftcollins,Rams: Denver to/from Ft. Collins,mobile_ticket,9,USD
+CDOT,rifle_vail,Rifle to/from Vail,cash,15,USD
+CDOT,rifle_vail,Rifle to/from Vail,cash,15,USD
+CDOT,rifle_vail,Rifle to/from Vail,mobile_ticket,15,USD
+CDOT,rifle_vail,Rifle to/from Vail,mobile_ticket,15,USD
+CDOT,rifle_vail,Rifle to/from Vail,cash,15,USD
+CDOT,rifle_vail,Rifle to/from Vail,mobile_ticket,15,USD
+RTD,three_hour,3-Hour Pass,my_ride_card,2.75,USD
+RTD,three_hour,3-Hour Pass,paper_ticket,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_card,2.75,USD
+RTD,three_hour,3-Hour Pass,paper_ticket,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_card,2.75,USD
+RTD,three_hour,3-Hour Pass,cash,2.75,USD
+RTD,three_hour,3-Hour Pass,cash,2.75,USD
+RTD,three_hour,3-Hour Pass,cash,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_app,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_app,2.75,USD
+RTD,three_hour,3-Hour Pass,paper_ticket,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_app,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_card,2.75,USD
+RTD,three_hour,3-Hour Pass,cash,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_app,2.75,USD
+RTD,three_hour,3-Hour Pass,paper_ticket,2.75,USD
+RTD,three_hour,3-Hour Pass,cash,2.75,USD
+RTD,three_hour,3-Hour Pass,paper_ticket,2.75,USD
+RTD,three_hour,3-Hour Pass,paper_ticket,2.75,USD
+RTD,three_hour,3-Hour Pass,cash,2.75,USD
+RTD,three_hour,3-Hour Pass,cash,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_app,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_card,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_app,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_app,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_card,2.75,USD
+RTD,three_hour,3-Hour Pass,paper_ticket,2.75,USD
+RTD,three_hour,3-Hour Pass,my_ride_card,2.75,USD
