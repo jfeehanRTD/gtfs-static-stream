@@ -39,6 +39,30 @@ Run the sync workflow when RTD makes changes to:
 
 ## Complete Sync Workflow
 
+### Quick Start - Automated Workflow
+
+Use the automated script that handles the entire process:
+
+```bash
+# ONE COMMAND - Full Oracle → PostgreSQL → JSON workflow
+./sync-from-oracle.sh
+```
+
+This script will:
+1. Check prerequisites and Oracle credentials
+2. Run Oracle → PostgreSQL migration (requires VPN)
+3. Prompt you to disconnect from VPN
+4. Export PostgreSQL → JSON
+5. Show change summary
+
+Then proceed to Step 4 (Test Flink Extraction) below.
+
+---
+
+### Manual Workflow - Step by Step
+
+If you prefer manual control over each step:
+
 ### Step 1: Update PostgreSQL from Oracle (VPN Required)
 
 **IMPORTANT:** You must be connected to VPN to access Oracle TIES database.
@@ -86,10 +110,10 @@ Migrating TIES data from Oracle to PostgreSQL...
 
 ```bash
 # Navigate to gtfs-static-stream project
-cd /Users/jamesfeehan/demo/gtfs-static-stream
+cd /Users/jamesfeehan/projects/gtfs-static-stream
 
-# Run sync script
-./sync-from-oracle.sh
+# Run PostgreSQL → JSON export
+./sync-from-postgres.sh
 ```
 
 **What happens:**
@@ -241,6 +265,22 @@ scp -r data/gtfs-json/ user@production-server:/path/to/gtfs-static-stream/data/
 
 ### Full Sync Command Sequence
 
+**Option 1: Automated (Recommended)**
+```bash
+# ONE COMMAND - handles VPN prompts and full workflow
+cd /Users/jamesfeehan/projects/gtfs-static-stream
+./sync-from-oracle.sh
+
+# Then test and commit
+./flink-extract.sh
+./validate-gtfs.sh output/gtfs/$(date +%Y-%m-%d)/gtfs.zip
+git add data/gtfs-json/
+git commit -m "Update GTFS data from Oracle TIES - $(date +%Y-%m-%d)"
+git push origin main
+```
+
+**Option 2: Manual Steps**
+
 **On VPN (Oracle access required):**
 ```bash
 # 1. Connect to VPN
@@ -254,8 +294,8 @@ source ~/ties-oracle-config.sh
 ```bash
 # 3. Disconnect from VPN
 # 4. Sync JSON from PostgreSQL
-cd /Users/jamesfeehan/demo/gtfs-static-stream
-./sync-from-oracle.sh
+cd /Users/jamesfeehan/projects/gtfs-static-stream
+./sync-from-postgres.sh
 
 # 5. Test extraction
 ./flink-extract.sh

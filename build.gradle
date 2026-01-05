@@ -37,6 +37,9 @@ dependencies {
     // PostgreSQL JDBC Driver (for initial data export only)
     implementation 'org.postgresql:postgresql:42.7.1'
 
+    // Oracle JDBC Driver (for TIES data migration)
+    implementation 'com.oracle.database.jdbc:ojdbc11:23.6.0.24.10'
+
     // Jackson for JSON
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2'
@@ -70,6 +73,25 @@ task flinkExtract(type: JavaExec) {
     description = 'Extract GTFS files using Flink (reads JSON, outputs GTFS)'
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'com.rtd.gtfs.flink.FlinkGTFSExtractor'
+}
+
+// NextGen Pipeline (extracted from TransitStream project)
+task runNextGenCorePipeline(type: JavaExec) {
+    group = 'gtfs-pipelines'
+    description = 'Run NextGenPipeline GTFS extraction pipeline (agency, routes, trips, stops, stop_times, fares)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.GTFSExtractor'
+    jvmArgs = [
+        '--enable-preview',
+        '--add-opens', 'java.base/java.lang=ALL-UNNAMED',
+        '--add-opens', 'java.base/sun.nio.ch=ALL-UNNAMED'
+    ]
+
+    // Environment variables for PostgreSQL TIES connection
+    environment 'POSTGRES_URL', System.getenv('POSTGRES_TIES_URL') ?: System.getenv('POSTGRES_URL') ?: 'jdbc:postgresql://localhost:5433/ties'
+    environment 'POSTGRES_USER', System.getenv('POSTGRES_TIES_USER') ?: System.getenv('POSTGRES_USER') ?: 'ties'
+    environment 'POSTGRES_PASSWORD', System.getenv('POSTGRES_TIES_PASSWORD') ?: System.getenv('POSTGRES_PASSWORD') ?: 'TiesPassword123'
+    environment 'OUTPUT_DIR', System.getenv('OUTPUT_DIR') ?: "output/gtfs/${java.time.LocalDate.now()}"
 }
 
 // Legacy tasks (non-Flink)
@@ -117,4 +139,200 @@ task version {
     doLast {
         println "GTFS Static Stream version ${version}"
     }
+}
+
+// ========================================
+// TIES DATA MIGRATION TASKS
+// ========================================
+
+// TIES Data Migration (Oracle to PostgreSQL)
+task runTIESMigration(type: JavaExec) {
+    group = 'gtfs-pipelines'
+    description = 'Migrate GTFS data from Oracle TIES to PostgreSQL TIES (use -Pagency=RTD, -Pagency=CDOT, or -Pagency=ALL)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.TIESDataMigrationPipeline'
+
+    // Get agency from project property, default to ALL
+    def agency = project.hasProperty('agency') ? project.property('agency') : 'ALL'
+    args = [agency]
+
+    jvmArgs = [
+        '--enable-preview',
+        '--add-opens', 'java.base/java.lang=ALL-UNNAMED',
+        '--add-opens', 'java.base/sun.nio.ch=ALL-UNNAMED'
+    ]
+
+    // Environment variables for Oracle connection
+    environment 'ORACLE_TIES_URL', System.getenv('ORACLE_TIES_URL') ?: 'jdbc:oracle:thin:@localhost:1521:FREEPDB1'
+    environment 'ORACLE_TIES_USER', System.getenv('ORACLE_TIES_USER') ?: 'TIES'
+    environment 'ORACLE_TIES_PASSWORD', System.getenv('ORACLE_TIES_PASSWORD') ?: '<password>'
+
+    // Environment variables for PostgreSQL connection
+    environment 'POSTGRES_TIES_URL', System.getenv('POSTGRES_TIES_URL') ?: 'jdbc:postgresql://localhost:5433/ties'
+    environment 'POSTGRES_TIES_USER', System.getenv('POSTGRES_TIES_USER') ?: 'ties'
+    environment 'POSTGRES_TIES_PASSWORD', System.getenv('POSTGRES_TIES_PASSWORD') ?: '<password>'
+}
+
+task runTIESMigrationRTD(type: JavaExec) {
+    group = 'gtfs-pipelines'
+    description = 'Migrate RTD GTFS data from Oracle to PostgreSQL'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.TIESDataMigrationPipeline'
+    args = ['RTD']
+    jvmArgs = ['--enable-preview', '--add-opens', 'java.base/java.lang=ALL-UNNAMED']
+
+    // Environment variables for Oracle connection
+    environment 'ORACLE_TIES_URL', System.getenv('ORACLE_TIES_URL') ?: 'jdbc:oracle:thin:@localhost:1521:FREEPDB1'
+    environment 'ORACLE_TIES_USER', System.getenv('ORACLE_TIES_USER') ?: 'TIES'
+    environment 'ORACLE_TIES_PASSWORD', System.getenv('ORACLE_TIES_PASSWORD') ?: '<password>'
+
+    // Environment variables for PostgreSQL connection
+    environment 'POSTGRES_TIES_URL', System.getenv('POSTGRES_TIES_URL') ?: 'jdbc:postgresql://localhost:5433/ties'
+    environment 'POSTGRES_TIES_USER', System.getenv('POSTGRES_TIES_USER') ?: 'ties'
+    environment 'POSTGRES_TIES_PASSWORD', System.getenv('POSTGRES_TIES_PASSWORD') ?: '<password>'
+}
+
+task runTIESMigrationCDOT(type: JavaExec) {
+    group = 'gtfs-pipelines'
+    description = 'Migrate CDOT/Bustang GTFS data from Oracle to PostgreSQL'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.TIESDataMigrationPipeline'
+    args = ['CDOT']
+    jvmArgs = ['--enable-preview', '--add-opens', 'java.base/java.lang=ALL-UNNAMED']
+
+    // Environment variables for Oracle connection
+    environment 'ORACLE_TIES_URL', System.getenv('ORACLE_TIES_URL') ?: 'jdbc:oracle:thin:@localhost:1521:FREEPDB1'
+    environment 'ORACLE_TIES_USER', System.getenv('ORACLE_TIES_USER') ?: 'TIES'
+    environment 'ORACLE_TIES_PASSWORD', System.getenv('ORACLE_TIES_PASSWORD') ?: '<password>'
+
+    // Environment variables for PostgreSQL connection
+    environment 'POSTGRES_TIES_URL', System.getenv('POSTGRES_TIES_URL') ?: 'jdbc:postgresql://localhost:5433/ties'
+    environment 'POSTGRES_TIES_USER', System.getenv('POSTGRES_TIES_USER') ?: 'ties'
+    environment 'POSTGRES_TIES_PASSWORD', System.getenv('POSTGRES_TIES_PASSWORD') ?: '<password>'
+}
+
+task runTIESMigrationALL(type: JavaExec) {
+    group = 'gtfs-pipelines'
+    description = 'Migrate all GTFS data (RTD + CDOT) from Oracle to PostgreSQL'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.TIESDataMigrationPipeline'
+    args = ['ALL']
+    jvmArgs = ['--enable-preview', '--add-opens', 'java.base/java.lang=ALL-UNNAMED']
+
+    // Environment variables for Oracle connection
+    environment 'ORACLE_TIES_URL', System.getenv('ORACLE_TIES_URL') ?: 'jdbc:oracle:thin:@localhost:1521:FREEPDB1'
+    environment 'ORACLE_TIES_USER', System.getenv('ORACLE_TIES_USER') ?: 'TIES'
+    environment 'ORACLE_TIES_PASSWORD', System.getenv('ORACLE_TIES_PASSWORD') ?: '<password>'
+
+    // Environment variables for PostgreSQL connection
+    environment 'POSTGRES_TIES_URL', System.getenv('POSTGRES_TIES_URL') ?: 'jdbc:postgresql://localhost:5433/ties'
+    environment 'POSTGRES_TIES_USER', System.getenv('POSTGRES_TIES_USER') ?: 'ties'
+    environment 'POSTGRES_TIES_PASSWORD', System.getenv('POSTGRES_TIES_PASSWORD') ?: '<password>'
+}
+
+// ========================================
+// TRAPEZE DATA MIGRATION TASKS
+// ========================================
+
+// Trapeze Data Migration (Oracle to PostgreSQL and/or JSON)
+task runTrapezeMigration(type: JavaExec) {
+    group = 'gtfs-pipelines'
+    description = 'Migrate data from Oracle Trapeze to PostgreSQL/JSON (use -Prunboard=Aug25 -PoutputMode=postgres|json|both)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.TrapezeDataMigrationPipeline'
+
+    // Get runboard and output mode from project properties
+    def runboard = project.hasProperty('runboard') ? project.property('runboard') : null
+    def outputMode = project.hasProperty('outputMode') ? project.property('outputMode') : 'postgres'
+
+    args = runboard ? [runboard, outputMode] : [outputMode]
+
+    jvmArgs = [
+        '--enable-preview',
+        '--add-opens', 'java.base/java.lang=ALL-UNNAMED',
+        '--add-opens', 'java.base/sun.nio.ch=ALL-UNNAMED'
+    ]
+
+    // Environment variables for Oracle Trapeze connection
+    environment 'TRAPEZE_URL', System.getenv('TRAPEZE_URL') ?: 'jdbc:oracle:thin:@localhost:1521:ORCL'
+    environment 'TRAPEZE_USER', System.getenv('TRAPEZE_USER') ?: 'trapeze'
+    environment 'TRAPEZE_PASSWORD', System.getenv('TRAPEZE_PASSWORD') ?: '<password>'
+
+    // Environment variables for PostgreSQL connection
+    environment 'POSTGRES_TRAPEZE_URL', System.getenv('POSTGRES_TRAPEZE_URL') ?: 'jdbc:postgresql://localhost:5434/trapeze'
+    environment 'POSTGRES_TRAPEZE_USER', System.getenv('POSTGRES_TRAPEZE_USER') ?: 'trapeze'
+    environment 'POSTGRES_TRAPEZE_PASSWORD', System.getenv('POSTGRES_TRAPEZE_PASSWORD') ?: '<password>'
+
+    // JSON output directory
+    environment 'TRAPEZE_JSON_DIR', System.getenv('TRAPEZE_JSON_DIR') ?: 'data/trapeze-json'
+}
+
+task runTrapezeMigrationPostgres(type: JavaExec) {
+    group = 'gtfs-pipelines'
+    description = 'Migrate Trapeze data to PostgreSQL (use -Prunboard=Aug25)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.TrapezeDataMigrationPipeline'
+
+    def runboard = project.hasProperty('runboard') ? project.property('runboard') : null
+    args = runboard ? [runboard, 'postgres'] : ['postgres']
+
+    jvmArgs = ['--enable-preview', '--add-opens', 'java.base/java.lang=ALL-UNNAMED']
+
+    environment 'TRAPEZE_URL', System.getenv('TRAPEZE_URL') ?: 'jdbc:oracle:thin:@localhost:1521:ORCL'
+    environment 'TRAPEZE_USER', System.getenv('TRAPEZE_USER') ?: 'trapeze'
+    environment 'TRAPEZE_PASSWORD', System.getenv('TRAPEZE_PASSWORD') ?: '<password>'
+    environment 'POSTGRES_TRAPEZE_URL', System.getenv('POSTGRES_TRAPEZE_URL') ?: 'jdbc:postgresql://localhost:5434/trapeze'
+    environment 'POSTGRES_TRAPEZE_USER', System.getenv('POSTGRES_TRAPEZE_USER') ?: 'trapeze'
+    environment 'POSTGRES_TRAPEZE_PASSWORD', System.getenv('POSTGRES_TRAPEZE_PASSWORD') ?: '<password>'
+}
+
+task runTrapezeMigrationJSON(type: JavaExec) {
+    group = 'gtfs-pipelines'
+    description = 'Export Trapeze data to JSON (use -Prunboard=Aug25)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.TrapezeDataMigrationPipeline'
+
+    def runboard = project.hasProperty('runboard') ? project.property('runboard') : null
+    args = runboard ? [runboard, 'json'] : ['json']
+
+    jvmArgs = ['--enable-preview', '--add-opens', 'java.base/java.lang=ALL-UNNAMED']
+
+    environment 'TRAPEZE_URL', System.getenv('TRAPEZE_URL') ?: 'jdbc:oracle:thin:@localhost:1521:ORCL'
+    environment 'TRAPEZE_USER', System.getenv('TRAPEZE_USER') ?: 'trapeze'
+    environment 'TRAPEZE_PASSWORD', System.getenv('TRAPEZE_PASSWORD') ?: '<password>'
+    environment 'TRAPEZE_JSON_DIR', System.getenv('TRAPEZE_JSON_DIR') ?: 'data/trapeze-json'
+}
+
+// ========================================
+// GTFS VALIDATION TASKS
+// ========================================
+
+task validateGTFS(type: JavaExec) {
+    group = 'validation'
+    description = 'Validate GTFS feed for compliance and RTD-specific rules'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.validation.GTFSValidatorCLI'
+
+    // Default GTFS file path (today's date)
+    def gtfsFile = project.hasProperty('gtfsFile') ? project.property('gtfsFile') : "output/gtfs/${java.time.LocalDate.now()}/gtfs.zip"
+    args = [gtfsFile]
+}
+
+// ========================================
+// TRAPEZE GTFS TRANSFORMER TASK
+// ========================================
+
+task runTrapezeGTFSTransformer(type: JavaExec) {
+    group = 'gtfs-pipelines'
+    description = 'Transform Trapeze JSON to GTFS format (use -Prunboard=Aug25)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.rtd.gtfs.trapeze.TrapezeGTFSTransformer'
+
+    // Get runboard from project property, default to Aug25
+    def runboard = project.hasProperty('runboard') ? project.property('runboard') : 'Aug25'
+    args = [runboard]
+
+    // Environment variables
+    environment 'TRAPEZE_DATA_DIR', System.getenv('TRAPEZE_DATA_DIR') ?: 'data/trapeze-json'
+    environment 'OUTPUT_DIR', System.getenv('OUTPUT_DIR') ?: 'data/gtfs-json'
 }

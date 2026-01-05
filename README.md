@@ -2,17 +2,35 @@
 
 A Flink 2.0.0-based application for extracting GTFS (General Transit Feed Specification) static schedule and fare data into validated GTFS feeds.
 
+## 🚀 Quick Start
+
+**Daily GTFS Generation (2 seconds, no VPN):**
+```bash
+./sync-and-extract.sh --skip-sync
+```
+
+**Full Sync + Extract (every few months, requires VPN):**
+```bash
+./sync-and-extract.sh
+```
+
+**📖 Documentation:**
+- **Quick Reference**: [QUICK_REFERENCE.md](QUICK_REFERENCE.md) - Most common commands
+- **Complete Guide**: [PIPELINE_GUIDE.md](PIPELINE_GUIDE.md) - Full workflow documentation
+- **Claude Instructions**: [CLAUDE.md](CLAUDE.md) - For AI assistance
+
 ## Overview
 
 GTFS Static Stream transforms RTD transit scheduling and fare data into Google's GTFS format using Apache Flink 2.0.0. This application generates complete, validated GTFS feeds with GTFS v2 fare support.
 
 **Key Architecture:**
-- **Flink 2.0.0** - Same version as TransitStream main project
+- **Flink 2.0.0** - Modern Apache Flink processing
 - **Java 24** - Modern Java features
-- **JSON Data Sinks** - Permanent data storage (200 MB)
-- **No PostgreSQL Runtime** - Pure Flink processing (PostgreSQL only used once for initial export)
+- **JSON Data Sinks** - Permanent data storage (200 MB, version controlled)
+- **No PostgreSQL Runtime** - Pure Flink processing (PostgreSQL only for initial sync)
+- **Self-Contained** - All Oracle TIES migration and GTFS extraction in one project
 
-This project is designed to integrate seamlessly with the main TransitStream Flink architecture at `/Users/jamesfeehan/demo/rtd-gtfs-pipeline-refArch1`.
+This project is completely self-contained with all data loading, processing, and GTFS generation capabilities built-in.
 
 ### Two Operating Modes
 
@@ -42,7 +60,7 @@ This project is designed to integrate seamlessly with the main TransitStream Fli
 1. `agency.txt` - Agency information
 2. `routes.txt` - Route definitions (~149 routes)
 3. `trips.txt` - Trip instances (~22,000 trips)
-4. `stops.txt` - Stop locations (~136 stops)
+4. `stops.txt` - Stop locations (**7,512 stops** - complete RTD network)
 5. `stop_times.txt` - Scheduled times (~811,000 rows)
 6. `calendar.txt` - Service patterns
 7. `calendar_dates.txt` - Service exceptions
@@ -59,6 +77,32 @@ This project is designed to integrate seamlessly with the main TransitStream Fli
 **Network Files (2 files):**
 15. `networks.txt` - Route networks
 16. `route_networks.txt` - Route-to-network mappings
+
+## 🚀 Complete End-to-End Workflow (Oracle → PostgreSQL → GTFS)
+
+**NEW!** Run the complete pipeline from Oracle TIES to final GTFS in one command:
+
+```bash
+# Prerequisites: VPN connected + Oracle credentials
+source ~/ties-oracle-config.sh
+
+# Run complete pipeline: Oracle → PostgreSQL → GTFS → Validation
+./run-full-pipeline.sh RTD
+
+# Or step-by-step:
+# Step 1: Oracle → PostgreSQL (requires VPN)
+./gradlew runTIESMigrationRTD
+
+# Step 2: PostgreSQL → GTFS files
+./nextgen-extract.sh
+
+# Step 3: Validate
+./validate-gtfs.sh output/gtfs/$(date +%Y-%m-%d)/gtfs.zip
+```
+
+**For detailed instructions, see: [QUICK_START.md](QUICK_START.md)**
+
+---
 
 ## Quick Start - Flink Mode ⚡ (Recommended)
 
@@ -184,7 +228,8 @@ The following files have changed:
   - gtfs_trips.json: 411 more rows
 
 Recommended actions:
-1. Sync JSON files: ./sync-from-oracle.sh
+1. Sync from Oracle: ./sync-from-oracle.sh (full workflow)
+   OR sync from PostgreSQL: ./sync-from-postgres.sh (if PostgreSQL already updated)
 2. Test extraction: ./flink-extract.sh
 3. Validate GTFS: ./validate-gtfs.sh
 4. Commit changes: git add data/gtfs-json/
@@ -201,8 +246,11 @@ Your JSON files are up to date with PostgreSQL TIES database.
 When changes are detected, update the JSON data sinks:
 
 ```bash
-# ONE COMMAND - Sync JSON from PostgreSQL TIES
+# ONE COMMAND - Full workflow: Oracle → PostgreSQL → JSON
 ./sync-from-oracle.sh
+
+# OR if PostgreSQL is already updated, just export to JSON:
+./sync-from-postgres.sh
 ```
 
 **Prerequisites:**
@@ -247,7 +295,21 @@ AUTO_SYNC=true ./monitor-ties-changes.sh 60
 
 **Complete Workflow (including Oracle):**
 
-If you need to sync all the way from Oracle TIES:
+If you need to sync all the way from Oracle TIES, use the automated script:
+
+```bash
+# ONE COMMAND - Full Oracle → PostgreSQL → JSON workflow
+./sync-from-oracle.sh
+```
+
+This script will:
+1. Check prerequisites and Oracle credentials
+2. Run Oracle → PostgreSQL migration (with VPN)
+3. Prompt you to disconnect from VPN
+4. Export PostgreSQL → JSON
+5. Show change summary
+
+**Or do it manually step-by-step:**
 
 1. **Connect to VPN** (required for Oracle access)
 2. **Update PostgreSQL from Oracle:**
@@ -259,8 +321,8 @@ If you need to sync all the way from Oracle TIES:
 3. **Disconnect from VPN** (Claude Code doesn't work on VPN)
 4. **Sync JSON from PostgreSQL:**
    ```bash
-   cd /Users/jamesfeehan/demo/gtfs-static-stream
-   ./sync-from-oracle.sh
+   cd /Users/jamesfeehan/projects/gtfs-static-stream
+   ./sync-from-postgres.sh
    ```
 5. **Test and commit:**
    ```bash
@@ -365,13 +427,18 @@ ls -lh build/libs/gtfs-static-stream-1.0.0.jar
 ### 5. Extract GTFS
 
 ```bash
-# Option 1: Use extraction script
+# Option 1: NextGen Pipeline (recommended - directly from PostgreSQL TIES)
+./nextgen-extract.sh
+# OR
+./gradlew runNextGenCorePipeline
+
+# Option 2: Use extraction script
 ./extract-gtfs.sh
 
-# Option 2: Use Gradle task
+# Option 3: Use Gradle task (legacy)
 ./gradlew extractGTFS
 
-# Option 3: Run JAR directly
+# Option 4: Run JAR directly
 java -jar build/libs/gtfs-static-stream-1.0.0.jar
 ```
 

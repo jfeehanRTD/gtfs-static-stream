@@ -1,0 +1,62 @@
+#!/bin/bash
+
+# Trapeze Database Configuration
+# Copy this file to ~/trapeze-config.sh and fill in your credentials
+#
+# Usage:
+#   cp trapeze-config.sh.example ~/trapeze-config.sh
+#   chmod 600 ~/trapeze-config.sh
+#   # Edit ~/trapeze-config.sh with your credentials
+#   source ~/trapeze-config.sh
+#
+# The migration scripts will automatically source this file if it exists.
+
+# ========================================
+# Oracle Trapeze Connection (VPN Required)
+# ========================================
+
+export TRAPEZE_URL="jdbc:oracle:thin:@//trapeze-host:1521/MMSP"
+export TRAPEZE_USER="your_username"
+export TRAPEZE_PASSWORD="your_password"
+
+# ========================================
+# PostgreSQL Trapeze Connection (Optional)
+# ========================================
+# Only needed if using PostgreSQL output mode
+
+export POSTGRES_TRAPEZE_URL="jdbc:postgresql://localhost:5434/trapeze"
+export POSTGRES_TRAPEZE_USER="trapeze"
+export POSTGRES_TRAPEZE_PASSWORD="trapezePassword123"
+
+# ========================================
+# Output Configuration (Optional)
+# ========================================
+
+# JSON output directory
+export TRAPEZE_JSON_DIR="data/trapeze-json"
+
+# ========================================
+# Notes
+# ========================================
+
+# 1. VPN Connection:
+#    - Trapeze requires VPN to access Oracle database
+#    - Claude Code does NOT work when VPN is connected
+#    - Recommended workflow:
+#      a) Connect VPN
+#      b) Run: ./trapeze-extract.sh Aug25
+#      c) Disconnect VPN
+#      d) Use Claude Code to process JSON files
+#
+# 2. Security:
+#    - Keep this file secure: chmod 600 ~/trapeze-config.sh
+#    - Do NOT commit credentials to git
+#    - This file is in .gitignore
+#
+# 3. PostgreSQL Setup:
+#    - Start PostgreSQL: docker-compose up -d
+#    - Create schema: docker exec -i trapeze-postgres psql -U trapeze -d trapeze < database/trapeze-schema.sql
+#
+# 4. Testing Connection:
+#    - Test Oracle: ./gradlew runTrapezeMigration -Prunboard=Aug25 -PoutputMode=json
+#    - Test PostgreSQL: docker exec trapeze-postgres psql -U trapeze -d trapeze -c "SELECT version();"

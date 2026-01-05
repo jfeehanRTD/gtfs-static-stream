@@ -97,13 +97,7 @@ public class DataExporter {
 
         List<Map<String, Object>> records = new ArrayList<>();
 
-        // Handle special case for networks view (has column1, column2 instead of named columns)
-        String sql;
-        if (viewName.equals("ties_google_networks_vw")) {
-            sql = "SELECT column1 AS network_id, column2 AS network_name FROM " + viewName;
-        } else {
-            sql = "SELECT * FROM " + viewName;
-        }
+        String sql = "SELECT * FROM " + viewName;
 
         try (Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {

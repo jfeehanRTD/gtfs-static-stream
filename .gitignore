@@ -36,3 +36,9 @@ docker-compose.override.yml
 
 # Large JSON data files (regenerate with ./database/export-to-json.sh)
 data/gtfs-json/*.json
+
+# Data backups and exports (large, regenerable)
+data/gtfs-json-backup-*/
+data/oracle-ties-exports/
+data/reconciliation/
+data/trapeze-json/

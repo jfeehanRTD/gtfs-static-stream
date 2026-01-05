@@ -1,6 +1,7 @@
 version: '3.8'
 
 services:
+  # Legacy GTFS database (standalone mode)
   postgres:
     image: postgres:16
     container_name: gtfs-postgres
@@ -9,9 +10,8 @@ services:
       POSTGRES_USER: gtfs
       POSTGRES_PASSWORD: gtfsPassword123
     ports:
-      - "5434:5432"
+      - "5432:5432"
     volumes:
-      - ./database/init:/docker-entrypoint-initdb.d
       - gtfs-postgres-data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U gtfs"]
@@ -20,6 +20,49 @@ services:
       retries: 5
     restart: unless-stopped
 
+  # TIES database (source for GTFS extraction)
+  # Note: Tables are auto-created by the migration pipeline
+  ties-postgres:
+    image: postgres:16
+    container_name: ties-postgres
+    environment:
+      POSTGRES_DB: ties
+      POSTGRES_USER: ties
+      POSTGRES_PASSWORD: TiesPassword123
+    ports:
+      - "5433:5432"
+    volumes:
+      - ties-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ties"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Trapeze database (source system for TIES)
+  trapeze-postgres:
+    image: postgres:16
+    container_name: trapeze-postgres
+    environment:
+      POSTGRES_DB: trapeze
+      POSTGRES_USER: trapeze
+      POSTGRES_PASSWORD: trapezePassword123
+    ports:
+      - "5434:5432"
+    volumes:
+      - trapeze-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trapeze"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
 volumes:
   gtfs-postgres-data:
+    driver: local
+  ties-postgres-data:
+    driver: local
+  trapeze-postgres-data:
     driver: local

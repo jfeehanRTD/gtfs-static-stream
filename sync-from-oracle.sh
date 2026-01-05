@@ -3,23 +3,26 @@
 set -e
 
 # ============================================================================
-# GTFS Static Stream - Sync JSON Data from Oracle TIES
+# GTFS Static Stream - Sync JSON Data from Oracle TIES (Full Workflow)
 # ============================================================================
-# Purpose: Update JSON data sinks when RTD changes runboard data in Oracle
+# Purpose: Complete end-to-end sync from Oracle TIES to JSON data sinks
 # Frequency: A few times per year (when RTD updates schedules/routes)
 #
 # Prerequisites:
 #   1. VPN connection to access Oracle TIES database
-#   2. PostgreSQL TIES database (ties-postgres) running on port 5433
-#   3. Oracle data already migrated to PostgreSQL
+#   2. Oracle credentials configured in ~/ties-oracle-config.sh
+#   3. PostgreSQL TIES database (ties-postgres) container available
+#
+# NOTE: This project is completely self-contained and does NOT require
+#       the TransitStream project at /Users/jamesfeehan/demo/rtd-gtfs-pipeline-refArch1
 #
 # Usage: ./sync-from-oracle.sh
 #
 # This script:
-#   1. Verifies PostgreSQL TIES database is accessible
-#   2. Re-exports all GTFS data to JSON format
-#   3. Shows data change summary
-#   4. Prompts to commit changes to git
+#   1. Checks VPN connection and prerequisites
+#   2. Runs Oracle → PostgreSQL migration (runTIESMigrationRTD)
+#   3. Runs PostgreSQL → JSON export (sync-from-postgres.sh)
+#   4. Shows data change summary
 # ============================================================================
 
 # Colors
@@ -30,143 +33,124 @@ RED='\033[0;31m'
 NC='\033[0m' # No Color
 
 echo -e "${BLUE}╔══════════════════════════════════════════════════════════════╗${NC}"
-echo -e "${BLUE}║  GTFS Static Stream - Sync from Oracle TIES                 ║${NC}"
+echo -e "${BLUE}║  GTFS Static Stream - Sync from Oracle TIES (Full Workflow) ║${NC}"
 echo -e "${BLUE}╚══════════════════════════════════════════════════════════════╝${NC}"
 echo ""
 
-# Step 1: Verify prerequisites
-echo -e "${BLUE}[1/5] Verifying prerequisites...${NC}"
+# Step 1: Check prerequisites
+echo -e "${BLUE}[1/4] Checking prerequisites...${NC}"
 
-# Check if ties-postgres is running
+# Check if Oracle config exists
+if [ ! -f "$HOME/ties-oracle-config.sh" ]; then
+    echo -e "${RED}❌ ERROR: Oracle configuration not found${NC}"
+    echo ""
+    echo "Create ~/ties-oracle-config.sh with:"
+    echo ""
+    echo "  export ORACLE_TIES_URL=\"jdbc:oracle:thin:@hostname:1521/SERVICENAME\""
+    echo "  export ORACLE_TIES_USER=\"TIES\""
+    echo "  export ORACLE_TIES_PASSWORD=\"YourPassword\""
+    echo ""
+    exit 1
+fi
+
+echo -e "${GREEN}✅ Oracle configuration found${NC}"
+
+# Load Oracle credentials
+source "$HOME/ties-oracle-config.sh"
+
+# Check if Oracle credentials are set
+if [ -z "$ORACLE_TIES_URL" ] || [ -z "$ORACLE_TIES_USER" ] || [ -z "$ORACLE_TIES_PASSWORD" ]; then
+    echo -e "${RED}❌ ERROR: Oracle credentials not properly configured${NC}"
+    echo "Please check ~/ties-oracle-config.sh"
+    exit 1
+fi
+
+echo -e "${GREEN}✅ Oracle credentials loaded${NC}"
+
+# Check VPN connection by testing Oracle connectivity
+echo ""
+echo -e "${YELLOW}⚠️  Testing Oracle connection (VPN required)...${NC}"
+echo ""
+echo "If this hangs or fails, you need to:"
+echo "  1. Connect to VPN"
+echo "  2. Verify Oracle credentials in ~/ties-oracle-config.sh"
+echo ""
+read -p "Press Enter to test Oracle connection, or Ctrl+C to abort..."
+echo ""
+
+# Check if ties-postgres container is running, start if needed
 if ! docker ps | grep -q ties-postgres; then
-    echo -e "${RED}❌ ERROR: ties-postgres container not running${NC}"
+    echo -e "${YELLOW}Starting ties-postgres container...${NC}"
+    docker-compose up -d ties-postgres
+    sleep 5
+fi
+
+echo -e "${GREEN}✅ ties-postgres container is running${NC}"
+echo ""
+
+# Step 2: Run Oracle → PostgreSQL migration
+echo -e "${BLUE}[2/4] Running Oracle → PostgreSQL migration...${NC}"
+echo ""
+echo "This will migrate 14 tables from Oracle TIES to PostgreSQL."
+echo "This may take 3-8 minutes (local) or 15-25 minutes (remote)."
+echo ""
+
+# Run the migration using LOCAL Gradle task
+./gradlew runTIESMigrationRTD
+
+MIGRATION_EXIT_CODE=$?
+
+if [ $MIGRATION_EXIT_CODE -ne 0 ]; then
     echo ""
-    echo "Start the TIES PostgreSQL database first:"
-    echo "  cd /Users/jamesfeehan/demo/rtd-gtfs-pipeline-refArch1"
-    echo "  docker-compose up -d ties-postgres"
+    echo -e "${RED}❌ ERROR: Oracle migration failed${NC}"
+    echo ""
+    echo "Common issues:"
+    echo "  1. VPN not connected"
+    echo "  2. Invalid Oracle credentials"
+    echo "  3. Oracle database not accessible"
+    echo "  4. Network connectivity issues"
+    echo ""
     exit 1
 fi
 
-# Check PostgreSQL connection
-if ! docker exec ties-postgres psql -U ties -d ties -c "\q" 2>/dev/null; then
-    echo -e "${RED}❌ ERROR: Cannot connect to ties-postgres database${NC}"
-    exit 1
-fi
-
-echo -e "${GREEN}✅ ties-postgres is running and accessible${NC}"
-
-# Check if we can query data
-ROW_COUNT=$(docker exec ties-postgres psql -U ties -d ties -t -c "SELECT COUNT(*) FROM ties_google_routes_vw;" 2>/dev/null | tr -d ' ')
-
-if [ -z "$ROW_COUNT" ] || [ "$ROW_COUNT" -eq "0" ]; then
-    echo -e "${YELLOW}⚠️  WARNING: No data found in TIES database${NC}"
-    echo ""
-    echo "You may need to migrate data from Oracle first:"
-    echo "  1. Connect to VPN"
-    echo "  2. cd /Users/jamesfeehan/demo/rtd-gtfs-pipeline-refArch1"
-    echo "  3. ./gradlew runTIESMigrationRTD"
-    echo ""
-    read -p "Continue anyway? (y/N) " -n 1 -r
-    echo
-    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-        exit 1
-    fi
-else
-    echo -e "${GREEN}✅ Found data in TIES database ($ROW_COUNT routes)${NC}"
-fi
-
+echo ""
+echo -e "${GREEN}✅ Oracle → PostgreSQL migration complete${NC}"
 echo ""
 
-# Step 2: Backup current JSON files
-echo -e "${BLUE}[2/5] Backing up current JSON files...${NC}"
-
-if [ -d "data/gtfs-json" ]; then
-    BACKUP_DIR="data/gtfs-json-backup-$(date +%Y%m%d-%H%M%S)"
-    cp -r data/gtfs-json "$BACKUP_DIR"
-    echo -e "${GREEN}✅ Backup created: $BACKUP_DIR${NC}"
-else
-    echo -e "${YELLOW}⚠️  No existing JSON files to backup${NC}"
-fi
-
+# Step 3: Prompt to disconnect from VPN
+echo -e "${BLUE}[3/4] VPN Disconnect Reminder${NC}"
+echo ""
+echo -e "${YELLOW}⚠️  IMPORTANT: Claude Code does not work when VPN is connected${NC}"
+echo ""
+echo "Please disconnect from VPN now before proceeding."
+echo ""
+read -p "Press Enter after disconnecting from VPN, or Ctrl+C to abort..."
 echo ""
 
-# Step 3: Build application if needed
-echo -e "${BLUE}[3/5] Ensuring application is built...${NC}"
-
-if [ ! -f "build/libs/gtfs-static-stream-1.0.0.jar" ]; then
-    echo "Building application..."
-    ./gradlew build -q
-else
-    echo -e "${GREEN}✅ Application already built${NC}"
-fi
-
+# Step 4: Run PostgreSQL → JSON export
+echo -e "${BLUE}[4/4] Running PostgreSQL → JSON export...${NC}"
 echo ""
 
-# Step 4: Export data to JSON
-echo -e "${BLUE}[4/5] Exporting GTFS data to JSON...${NC}"
-echo ""
-
-# Set environment for ties-postgres connection
-export POSTGRES_URL="jdbc:postgresql://localhost:5433/ties"
-export POSTGRES_USER="ties"
-export POSTGRES_PASSWORD="TiesPassword123"
-export DATA_DIR="data/gtfs-json"
-
-# Run export
-java -cp build/libs/gtfs-static-stream-1.0.0.jar com.rtd.gtfs.flink.DataExporter
+# Run the PostgreSQL sync script (skip data check since we just migrated)
+SKIP_DATA_CHECK=1 ./sync-from-postgres.sh
 
 echo ""
-
-# Step 5: Show changes and commit prompt
-echo -e "${BLUE}[5/5] Analyzing changes...${NC}"
+echo -e "${GREEN}╔══════════════════════════════════════════════════════════════╗${NC}"
+echo -e "${GREEN}║  Full Sync Complete!                                         ║${NC}"
+echo -e "${GREEN}╚══════════════════════════════════════════════════════════════╝${NC}"
 echo ""
-
-if [ -d ".git" ]; then
-    # Check for changes in JSON files
-    if git status --porcelain data/gtfs-json/ | grep -q .; then
-        echo -e "${YELLOW}📝 JSON files have changed:${NC}"
-        echo ""
-        git status --short data/gtfs-json/
-        echo ""
-
-        # Show file size changes
-        echo -e "${BLUE}File sizes:${NC}"
-        du -sh data/gtfs-json/
-
-        echo ""
-        echo -e "${GREEN}╔══════════════════════════════════════════════════════════════╗${NC}"
-        echo -e "${GREEN}║  JSON Data Export Complete!                                  ║${NC}"
-        echo -e "${GREEN}╚══════════════════════════════════════════════════════════════╝${NC}"
-        echo ""
-        echo "Next steps:"
-        echo ""
-        echo "1. Review changes:"
-        echo "   git diff data/gtfs-json/gtfs_routes.json | head -50"
-        echo ""
-        echo "2. Test Flink extraction with new data:"
-        echo "   ./flink-extract.sh"
-        echo ""
-        echo "3. Validate generated GTFS:"
-        echo "   ./validate-gtfs.sh output/gtfs/\$(date +%Y-%m-%d)/gtfs.zip"
-        echo ""
-        echo "4. Commit changes to git:"
-        echo "   git add data/gtfs-json/"
-        echo "   git commit -m \"Update GTFS data from Oracle TIES ($(date +%Y-%m-%d))\""
-        echo ""
-        echo "5. Push to remote (optional):"
-        echo "   git push origin main"
-        echo ""
-    else
-        echo -e "${GREEN}✅ No changes detected - JSON data is already up to date${NC}"
-    fi
-else
-    echo -e "${YELLOW}⚠️  Not a git repository - skipping change detection${NC}"
-    echo -e "${GREEN}✅ JSON data export complete${NC}"
-fi
-
+echo "Data flow completed:"
+echo "  Oracle TIES → PostgreSQL TIES → JSON Data Sinks"
 echo ""
-echo -e "${BLUE}Summary:${NC}"
-echo "  Data source: ties-postgres (localhost:5433)"
-echo "  JSON files: data/gtfs-json/"
-echo "  Total size: $(du -sh data/gtfs-json | cut -f1)"
-echo "  Backup: ${BACKUP_DIR:-none}"
+echo "Next steps:"
+echo ""
+echo "1. Test Flink extraction:"
+echo "   ./flink-extract.sh"
+echo ""
+echo "2. Validate GTFS:"
+echo "   ./validate-gtfs.sh output/gtfs/\$(date +%Y-%m-%d)/gtfs.zip"
+echo ""
+echo "3. Commit changes:"
+echo "   git add data/gtfs-json/"
+echo "   git commit -m \"Update GTFS data from Oracle TIES - $(date +%Y-%m-%d)\""
+echo ""

@@ -85,9 +85,9 @@ check_changes() {
             if [ "$AUTO_SYNC" = "true" ]; then
                 echo ""
                 echo -e "${BLUE}Auto-sync enabled - running sync...${NC}"
-                log "Starting automatic sync..."
+                log "Starting automatic sync (PostgreSQL → JSON)..."
 
-                if ./sync-from-oracle.sh | tee -a "$LOG_FILE"; then
+                if ./sync-from-postgres.sh | tee -a "$LOG_FILE"; then
                     log "Automatic sync completed successfully"
 
                     # Test extraction
@@ -111,7 +111,9 @@ check_changes() {
             else
                 echo ""
                 echo -e "${YELLOW}Manual sync required. Run:${NC}"
-                echo "  ./sync-from-oracle.sh"
+                echo "  ./sync-from-postgres.sh  (if PostgreSQL is already updated)"
+                echo "  OR"
+                echo "  ./sync-from-oracle.sh    (full Oracle → PostgreSQL → JSON workflow)"
             fi
         else
             # Error (exit code 2)
